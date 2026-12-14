@@ -1,0 +1,25 @@
+# Cloudflare Pages project: dralanlee-astro
+#
+# `npm run build` does not read this file. Pages Functions feature-detect
+# env.PORTAL_FILES and env.PORTAL_DB and show a coming-soon state when a
+# binding is missing, so local Astro builds keep working.
+#
+# Before the first Pages deploy that applies this file, ops must:
+# 1. Create R2 bucket dralanlee-portal-files (binding PORTAL_FILES).
+# 2. Create D1 database dralanlee-portal (binding PORTAL_DB).
+# 3. Replace database_id below with the id from:
+#    npx wrangler d1 info dralanlee-portal
+# A placeholder id will fail the Pages deploy if Wrangler applies it
+# before that database exists.
+name = "dralanlee-astro"
+compatibility_date = "2025-12-01"
+pages_build_output_dir = "dist"
+
+[[r2_buckets]]
+binding = "PORTAL_FILES"
+bucket_name = "dralanlee-portal-files"
+
+[[d1_databases]]
+binding = "PORTAL_DB"
+database_name = "dralanlee-portal"
+database_id = "00000000-0000-0000-0000-000000000000"

@@ -27,3 +27,7 @@ public/images/*.pre-*
 
 # Local Netlify folder
 .netlify
+
+# Cloudflare local state and secrets
+.wrangler/
+.dev.vars
