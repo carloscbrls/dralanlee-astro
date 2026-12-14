@@ -12,6 +12,20 @@
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https:; script-src-elem 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' data: https: blob:; frame-src https:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self' https:; upgrade-insecure-requests;"
     X-Robots-Tag = "index, follow"
 
+[[headers]]
+  for = "/portal/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "private, no-store"
+
+[[edge_functions]]
+  function = "portal-auth"
+  path = "/portal"
+
+[[edge_functions]]
+  function = "portal-auth"
+  path = "/portal/*"
+
 [[redirects]]
   from = "/pay/*"
   to = "https://www.convergepay.com/hosted-payments/?ssl_txn_auth_token=DeOLn82%2FSEa6eKobnVJrFQAAAZ%2FuCOSW"

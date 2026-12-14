@@ -33,7 +33,7 @@ const forms = [
 ];
 ---
 
-<Layout title={title} description={description} canonicalUrl={canonicalUrl}>
+<Layout title={title} description={description} canonicalUrl={canonicalUrl} robots="noindex, nofollow">
   <section class="legal-hero" data-animate>
     <div class="container-wide">
       <div class="section-label">Client Portal</div>
@@ -644,7 +644,7 @@ const forms = [
               <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
             </div>
             <div>
-              <h2>HIPAA Compliance Score</h2>
+              <h2>HIPAA Safeguards Score</h2>
               <p class="score-subtitle">Last audited: {lastAudited} by {auditedBy}</p>
             </div>
           </div>
@@ -657,7 +657,7 @@ const forms = [
             <div class="score-details">
               {catEntries.map(([key, cat]) => (
                 <div class="score-row">
-                  <span class="score-cat">{key === 'hipaa' ? 'HIPAA Compliance' : key === 'accessibility' ? 'Accessibility' : key === 'security' ? 'Security' : key === 'privacy' ? 'Privacy & Legal' : 'Content & UX'}</span>
+                  <span class="score-cat">{key === 'hipaa' ? 'HIPAA Safeguards' : key === 'accessibility' ? 'Accessibility' : key === 'security' ? 'Security' : key === 'privacy' ? 'Privacy & Legal' : 'Content & UX'}</span>
                   <div class="score-bar-wrap"><div class="score-bar" style={`width:${cat.score}%`}></div></div>
                   <span class="score-val">{cat.score}</span>
                 </div>
@@ -1751,8 +1751,8 @@ const forms = [
     });
 
     // Fetch submissions from the standalone API server
-    const VM_API = 'https://opendental.drlee.cc3po.com/api';
-    const FALLBACK_API = 'https://cdrcgmdvepxwsbqaifxv.supabase.co/functions/v1/jotform-webhook';
+    const VM_API = '/portal/api/practice';
+    const FALLBACK_API = '/portal/api/form-submissions';
 
     async function tryFetch(url) {
       try {
@@ -1845,7 +1845,7 @@ const forms = [
     // ===== LIVE DASHBOARD DATA =====
     async function loadDashboard() {
       try {
-        const res = await fetch('https://portal.dralanlee.com/api/dashboard');
+        const res = await fetch('/portal/api/dashboard');
         if (!res.ok) throw new Error('Dashboard API unavailable');
         const data = await res.json();
 
@@ -1897,7 +1897,7 @@ const forms = [
 
         // Update Lab Cases
         try {
-          const labRes = await fetch('https://portal.dralanlee.com/api/dashboard/lab-cases');
+          const labRes = await fetch('/portal/api/dashboard/lab-cases');
           if (labRes.ok) {
             const labData = await labRes.json();
             const labEl = document.querySelector('#live-lab-cases');
@@ -1938,7 +1938,7 @@ const forms = [
     // ===== LIVE TREATMENT PLANS =====
     async function loadTreatmentPlans() {
       try {
-        const res = await fetch('https://portal.dralanlee.com/api/dashboard/treatment-plans');
+        const res = await fetch('/portal/api/dashboard/treatment-plans');
         if (!res.ok) throw new Error('Treatment plans API unavailable');
         const data = await res.json();
 
@@ -2006,7 +2006,7 @@ const forms = [
       try {
         const params = new URLSearchParams({ page: String(page) });
         if (search) params.set('search', search);
-        const res = await fetch('https://portal.dralanlee.com/api/dashboard/patients?' + params);
+        const res = await fetch('/portal/api/dashboard/patients?' + params);
         if (!res.ok) throw new Error('Patients API unavailable');
         const data = await res.json();
 
@@ -2108,7 +2108,7 @@ const forms = [
     // ===== LIVE TASK BOARD =====
     async function loadTaskBoard() {
       try {
-        const res = await fetch('https://portal.dralanlee.com/api/dashboard/tasks');
+        const res = await fetch('/portal/api/dashboard/tasks');
         if (!res.ok) throw new Error('Tasks API unavailable');
         const data = await res.json();
         const MAX_SHOW = 10;
