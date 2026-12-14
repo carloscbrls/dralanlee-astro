@@ -232,6 +232,20 @@ for (const banned of ["(209) 239-2990", "(209) 423-6633", "(209) 232-1265", "don
 }
 assert(officeIn.headers.get("x-robots-tag") === "noindex, nofollow", "office resources stays noindex");
 assert(officeInBody.includes('content="noindex, nofollow"'), "office resources meta robots is noindex");
+assert(officeInBody.includes("I have read and understand"), "sign-off checkbox is on the office page");
+assert(officeInBody.includes("Español"), "language toggle is on the office page");
+assert(!officeHtml.includes("drive.google.com"), "built office page must not ship Drive links");
+assert(!officeSource.includes("drive.google.com"), "office page source must not hardcode Drive links");
+
+const { runStaffPortalChecks } = await import("./portal-staff-checks.mjs");
+await runStaffPortalChecks({
+  assert,
+  sign,
+  claims,
+  deps,
+  loggedInToken,
+  handlePortalRequest,
+});
 
 console.log("portal gate checks passed");
 console.log("logged out: 401, dashboard HTML not rendered");

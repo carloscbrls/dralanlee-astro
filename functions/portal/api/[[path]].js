@@ -1,4 +1,5 @@
 import { authenticate } from "../../_lib/portal-gate.js";
+import { handleLocalApi, json as localJson } from "../../_lib/portal-staff.js";
 
 const ALLOWED = new Set([
   "dashboard",
@@ -26,7 +27,10 @@ export async function onRequest(context) {
 
   const url = new URL(context.request.url);
   const suffix = url.pathname.replace(/^\/portal\/api\/?/, "").replace(/\/$/, "");
-  if (!ALLOWED.has(suffix)) return json({ error: "not_found" }, 404);
+  if (suffix === "files" || suffix === "me" || suffix === "signoff" || suffix === "quiz") {
+    return handleLocalApi(suffix, context.request, payload, context.env || {});
+  }
+  if (!ALLOWED.has(suffix)) return localJson({ error: "not_found" }, 404);
 
   const clientId = context.env?.CF_ACCESS_CLIENT_ID;
   const clientSecret = context.env?.CF_ACCESS_CLIENT_SECRET;
