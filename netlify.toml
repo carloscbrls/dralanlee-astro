@@ -18,13 +18,9 @@
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "private, no-store"
 
-[[edge_functions]]
-  function = "portal-auth"
-  path = "/portal"
-
-[[edge_functions]]
-  function = "portal-auth"
-  path = "/portal/*"
+# Do not bind an edge function to /portal. Netlify runs that function
+# before these redirects and would answer 401 instead of sending people
+# to the Access-protected host.
 
 # Netlify only. Cloudflare Pages does not read this file.
 # Do not copy these into public/_redirects, or Pages would send the same redirect.

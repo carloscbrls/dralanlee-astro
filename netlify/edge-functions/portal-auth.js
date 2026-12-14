@@ -1,3 +1,5 @@
+// Not wired in netlify.toml. Binding this to /portal makes Netlify return 401
+// before the forced 301 to https://dralanlee.com/portal/.
 import { handlePortalRequest } from "../../functions/_lib/portal-gate.js";
 
 export default function portalAuth(request, context) {
