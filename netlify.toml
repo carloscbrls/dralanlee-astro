@@ -26,6 +26,27 @@
   function = "portal-auth"
   path = "/portal/*"
 
+# Netlify only. Cloudflare Pages does not read this file.
+# Do not copy these into public/_redirects, or Pages would send the same redirect.
+# force is required because /portal is also a static file in the publish directory.
+[[redirects]]
+  from = "/portal"
+  to = "https://dralanlee.com/portal/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/portal/"
+  to = "https://dralanlee.com/portal/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/portal/*"
+  to = "https://dralanlee.com/portal/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/pay/*"
   to = "https://www.convergepay.com/hosted-payments/?ssl_txn_auth_token=DeOLn82%2FSEa6eKobnVJrFQAAAZ%2FuCOSW"
