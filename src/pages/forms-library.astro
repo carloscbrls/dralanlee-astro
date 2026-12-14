@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 
 const title = 'Patient Forms | Dr. Alan S. Lee, DDS';
-const description = 'Complete your patient forms online before your visit. HIPAA-compliant, encrypted, and secure. New patient registration, medical history, consent forms, and more.';
+const description = 'Complete your patient forms online before your visit. Secure, HIPAA-aware online forms. New patient registration, medical history, consent forms, and more.';
 const canonicalUrl = 'https://dralanlee.com/forms-library/';
 
 // Form definitions - JotForm direct links (mobile-friendly, no iframe)
@@ -80,7 +80,7 @@ const requiredForms = [...newPatientForms, ...policyForms];
     <div class="container-narrow">
       <div class="trust-inner">
         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
-        <span>Your information is protected by HIPAA-compliant encryption. Forms are submitted directly to our office — no third-party sites. <a href="/hipaa-privacy/">Learn more about your privacy rights →</a></span>
+        <span>Your information is protected by secure, HIPAA-aware encryption. Forms are submitted directly to our office — no third-party sites. <a href="/hipaa-privacy/">Learn more about your privacy rights →</a></span>
         <span style="display: block; margin-top: 0.5rem; font-size: 0.85rem; color: #d1fae5;">⚙️ <strong>Notice at Collection (CCPA):</strong> We collect personal and health information through these forms to provide dental care. We do not sell your information. <a href="/privacy-policy/" style="color: #a7f3d0; font-weight: 600;">Privacy Policy</a></span>
       </div>
     </div>
@@ -96,7 +96,7 @@ const requiredForms = [...newPatientForms, ...policyForms];
           <div class="tip-number">1</div>
           <div>
             <h3>Complete Online for Fastest Processing</h3>
-            <p>Online forms are HIPAA-compliant and submitted directly to our office, saving you time during your visit. Please complete these forms before your appointment:</p>
+            <p>Online forms are secure and HIPAA-aware, and they are submitted directly to our office, saving you time during your visit. Please complete these forms before your appointment:</p>
             <ol class="required-forms">
               {requiredForms.map((form) => (
                 <li>

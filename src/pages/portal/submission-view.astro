@@ -8,6 +8,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Submission Details — Dr. Alan S. Lee, DDS</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -110,7 +111,7 @@
 
       try {
         const res = await fetch(
-          'https://cdrcgmdvepxwsbqaifxv.supabase.co/functions/v1/jotform-webhook?action=submissions&limit=50',
+          '/portal/api/form-submissions?limit=50',
           { signal: AbortSignal.timeout(8000) }
         );
         if (!res.ok) throw new Error('Failed to fetch');

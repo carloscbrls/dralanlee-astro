@@ -2,11 +2,11 @@
 import Layout from '../../layouts/Layout.astro';
 
 const title = 'Support Request | Dr. Alan S. Lee, DDS';
-const description = 'Submit a support request for your dental practice website. Get help with updates, security, HIPAA compliance, and more.';
+const description = 'Submit a support request for your dental practice website. Get help with updates, security, HIPAA safeguards, and more.';
 const canonicalUrl = 'https://dralanlee.com/portal/support/';
 ---
 
-<Layout title={title} description={description} canonicalUrl={canonicalUrl}>
+<Layout title={title} description={description} canonicalUrl={canonicalUrl} robots="noindex, nofollow">
   <!-- Hero -->
   <section class="legal-hero" data-animate>
     <div class="container-wide">
@@ -108,7 +108,7 @@ const canonicalUrl = 'https://dralanlee.com/portal/support/';
               <option value="hours">Update Office Hours</option>
               <option value="services">Add or Change Services</option>
               <option value="security">Security Concern</option>
-              <option value="hipaa">HIPAA Compliance Question</option>
+              <option value="hipaa">HIPAA Safeguards Question</option>
               <option value="staff">Staff Changes</option>
               <option value="general">General Question</option>
               <option value="other">Other</option>
@@ -192,7 +192,7 @@ const canonicalUrl = 'https://dralanlee.com/portal/support/';
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
           </div>
           <div>
-            <h4>HIPAA Compliance Question</h4>
+            <h4>HIPAA Safeguards Question</h4>
             <p>Need clarification on HIPAA, privacy policy updates, or compliance docs?</p>
           </div>
         </div>

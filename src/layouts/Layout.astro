@@ -6,9 +6,10 @@ export interface Props {
   canonicalUrl?: string;
   schema?: object | object[];
   hideHero?: boolean;
+  robots?: string;
 }
 
-const { title, description = 'Dr. Alan S. Lee, DDS — General & Cosmetic Dentistry in Manteca, CA. Serving Manteca since 1998. Call (209) 239-2990.', ogImage = '/images/dr-lee-portrait-2026-new.jpg', canonicalUrl, schema, hideHero = false } = Astro.props;
+const { title, description = 'Dr. Alan S. Lee, DDS — General & Cosmetic Dentistry in Manteca, CA. Serving Manteca since 1998. Call (209) 239-2990.', ogImage = '/images/dr-lee-portrait-2026-new.jpg', canonicalUrl, schema, hideHero = false, robots = 'index, follow' } = Astro.props;
 
 const currentYear = new Date().getFullYear();
 
@@ -50,7 +51,7 @@ const allSchemas = [localBusinessSchema, ...schemas];
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content={robots} />
   <meta name="author" content="Dr. Alan S. Lee, DDS" />
   <meta name="theme-color" content="#0c4a6e" />
   <meta name="color-scheme" content="light" />
@@ -80,7 +81,7 @@ const allSchemas = [localBusinessSchema, ...schemas];
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-  <!-- Plausible Analytics (HIPAA-compliant, self-hosted, no cookies, no personal data) -->
+  <!-- Plausible Analytics (privacy-first, self-hosted, no cookies, no personal data) -->
   <script async src="https://analytics.cc3po.com/js/pa-f_oWtdBjLdF09Fzmqpy-M.js"></script>
   <script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
 
@@ -649,11 +650,11 @@ const allSchemas = [localBusinessSchema, ...schemas];
       <span style="color: rgba(255,255,255,0.5);">|</span>
       <span>715 N Main St, Manteca, CA</span>
       <div class="top-links">
-        <a href="/hipaa-privacy/">HIPAA Compliant</a>
+        <a href="/hipaa-privacy/">HIPAA-Secured Forms</a>
         <a href="/accessibility/">Accessibility</a>
         <span class="hipaa-badge">
           <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-          HIPAA Secure
+          HIPAA-Secured
         </span>
       </div>
     </div>
