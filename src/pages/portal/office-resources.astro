@@ -1,0 +1,264 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const title = 'Office Resources | Dr. Alan S. Lee, DDS';
+const description = 'Staff office resources for the HIPAA security program, new patient forms, monthly reports, and CC3PO support.';
+const canonicalUrl = 'https://dralanlee.com/portal/office-resources/';
+
+const hipaaFolder = 'https://drive.google.com/drive/folders/1UozopG1basYC5bfsnXEEf-TAyokXMpzp';
+const helpPhone = '(209) 701-1137';
+const helpPhoneHref = 'tel:+12097011137';
+
+const walkthroughs = [
+  {
+    label: 'Walkthrough video (English)',
+    href: 'https://drive.google.com/file/d/1N_5SjJ_oW8SV0HOSkTFOokYh7RR9yv7m/view',
+  },
+  {
+    label: 'Video de orientación (Español)',
+    href: 'https://drive.google.com/file/d/1C9D7Fz9n9QEZQRFfxzmTQc66dpc8udM-/view',
+  },
+  {
+    label: 'Written guide (English)',
+    href: 'https://drive.google.com/file/d/1YpY_V7-7mfCFegxL3aWf5T9905Peafqn/view',
+  },
+  {
+    label: 'Guía escrita (Español)',
+    href: 'https://drive.google.com/file/d/19slcj0xeL0rTOnXXuNEbhy-9AjTo_JhX/view',
+  },
+];
+---
+
+<Layout title={title} description={description} canonicalUrl={canonicalUrl} robots="noindex, nofollow">
+  <section class="legal-hero" data-animate>
+    <div class="container-wide">
+      <div class="section-label">Staff portal</div>
+      <h1 class="section-title">Office Resources</h1>
+      <p class="legal-hero-subtitle">The HIPAA program, new patient forms, reports, and who to call — in one place.</p>
+    </div>
+  </section>
+
+  <nav class="portal-subnav" aria-label="Portal">
+    <div class="container-narrow">
+      <a href="/portal/">Dashboard</a>
+      <a href="/portal/office-resources/" aria-current="page">Office Resources</a>
+    </div>
+  </nav>
+
+  <section class="section-pad" id="hipaa-program" aria-labelledby="hipaa-heading">
+    <div class="container-narrow">
+      <h2 class="section-heading" id="hipaa-heading">HIPAA Program</h2>
+      <p class="lead">We built and maintain your HIPAA security program and keep it current.</p>
+      <p>Start with <strong>00 Start Here</strong>. That file, in the folder below, tells you the order for the rest of the program.</p>
+      <h3 class="todo-heading">Top 3 to-dos</h3>
+      <ol class="todo-list">
+        <li>Name a Privacy and Security Official.</li>
+        <li>Answer the yellow-highlighted questions in the Security Risk Assessment.</li>
+        <li>Sign the risk assessment and the policies manual.</li>
+      </ol>
+      <a class="btn-primary" href={hipaaFolder} target="_blank" rel="noopener noreferrer">
+        Open the HIPAA folder
+        <span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section-pad alt-bg" id="training" aria-labelledby="training-heading">
+    <div class="container-narrow">
+      <h2 class="section-heading" id="training-heading">Staff Security Training</h2>
+      <article class="placeholder-card">
+        <h3>Coming soon</h3>
+        <p>A training link will be added here later.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-pad" id="new-patient-forms" aria-labelledby="forms-heading">
+    <div class="container-narrow">
+      <h2 class="section-heading" id="forms-heading">New Patient Forms</h2>
+      <p>Patients complete the packet on the website before they arrive.</p>
+      <p>
+        <a class="text-link" href="/forms-library/">Open the patient forms page</a>
+      </p>
+      <h3 class="todo-heading">Walkthrough materials</h3>
+      <ul class="link-list">
+        {walkthroughs.map((item) => (
+          <li>
+            <a href={item.href} target="_blank" rel="noopener noreferrer">
+              {item.label}
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="tip">If a patient gets stuck, call the office.</p>
+    </div>
+  </section>
+
+  <section class="section-pad alt-bg" id="monthly-reports" aria-labelledby="reports-heading">
+    <div class="container-narrow">
+      <h2 class="section-heading" id="reports-heading">Monthly Reports</h2>
+      <article class="report-card">
+        <h3>December 2026 report</h3>
+        <p>This is file 08 in the HIPAA folder.</p>
+        <a class="btn-primary" href={hipaaFolder} target="_blank" rel="noopener noreferrer">
+          Open December 2026 report
+          <span class="sr-only"> (file 08 in the HIPAA folder, opens in a new tab)</span>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-pad" id="remote-support" aria-labelledby="remote-heading">
+    <div class="container-narrow">
+      <h2 class="section-heading" id="remote-heading">Remote Support</h2>
+      <article class="placeholder-card">
+        <h3>Coming soon</h3>
+        <p>A remote support link will be added here later.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-pad alt-bg" id="need-help" aria-labelledby="help-heading">
+    <div class="container-narrow">
+      <h2 class="section-heading" id="help-heading">Need help</h2>
+      <p class="help-name">CC3PO</p>
+      <p>
+        <a class="help-phone" href={helpPhoneHref}>{helpPhone}</a>
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .legal-hero {
+    background: linear-gradient(135deg, var(--primary-950) 0%, var(--primary-800) 100%);
+    color: white;
+    padding: 4rem 1.5rem 3rem;
+    text-align: center;
+  }
+  .legal-hero .section-label { color: rgba(255, 255, 255, 0.85); justify-content: center; }
+  .legal-hero .section-label::before { background: rgba(255, 255, 255, 0.7); }
+  .legal-hero .section-title { color: white; font-size: 2.25rem; }
+  .legal-hero-subtitle {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.05rem;
+    max-width: 36rem;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .portal-subnav {
+    background: white;
+    border-bottom: 1px solid var(--neutral-200);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .portal-subnav .container-narrow {
+    display: flex;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    overflow-x: auto;
+  }
+  .portal-subnav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--neutral-200);
+    background: var(--neutral-50);
+    color: var(--neutral-800);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .portal-subnav a[aria-current="page"] {
+    background: var(--primary-700);
+    border-color: var(--primary-700);
+    color: white;
+  }
+  .portal-subnav a:focus-visible,
+  .text-link:focus-visible,
+  .link-list a:focus-visible,
+  .help-phone:focus-visible,
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--primary-700);
+    outline-offset: 3px;
+  }
+
+  .lead, .todo-list, .link-list, .tip, .report-card p, .placeholder-card p {
+    color: var(--neutral-800);
+    line-height: 1.6;
+  }
+  .lead { font-size: 1.1rem; }
+  .todo-heading {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    margin: 1.5rem 0 0.75rem;
+    color: var(--neutral-900);
+  }
+  .todo-list, .link-list { padding-left: 1.25rem; margin: 0 0 1.5rem; }
+  .todo-list li, .link-list li { margin: 0.45rem 0; }
+  .link-list a, .text-link {
+    color: var(--primary-700);
+    font-weight: 600;
+  }
+  .tip {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    background: var(--primary-50);
+    border-left: 4px solid var(--primary-700);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .placeholder-card, .report-card {
+    background: white;
+    border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.35rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+  .placeholder-card h3, .report-card h3 {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    margin: 0 0 0.35rem;
+    color: var(--neutral-900);
+  }
+  .report-card .btn-primary { margin-top: 0.75rem; }
+
+  .help-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--neutral-900);
+    margin-bottom: 0.25rem;
+  }
+  .help-phone {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--primary-700);
+    text-decoration: none;
+  }
+  .help-phone:hover { text-decoration: underline; }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 640px) {
+    .legal-hero { padding: 3rem 1rem 2.25rem; }
+    .legal-hero .section-title { font-size: 1.75rem; }
+    .section-pad { padding: 2.5rem 0; }
+  }
+</style>

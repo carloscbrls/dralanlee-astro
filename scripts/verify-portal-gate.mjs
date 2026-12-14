@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createSign, generateKeyPairSync } from "node:crypto";
 import { onRequest as apiRequest } from "../functions/portal/api/[[path]].js";
 import {
@@ -194,6 +195,43 @@ try {
 } finally {
   globalThis.fetch = originalFetch;
 }
+
+const officeHtml = readFileSync(new URL("../dist/portal/office-resources/index.html", import.meta.url), "utf8");
+const officePath = "https://dralanlee.com/portal/office-resources/";
+const officeOut = await handlePortalRequest({
+  request: new Request(officePath),
+  env: {},
+  async next() {
+    throw new Error("logged-out office resources must not render");
+  },
+}, deps);
+const officeOutBody = await officeOut.text();
+assert(officeOut.status === 401, "logged-out /portal/office-resources/ must be 401");
+for (const leak of ["Office Resources", "00 Start Here", "Today's Patients", ...LEAKS]) {
+  assert(!officeOutBody.includes(leak), `logged-out office body leaked ${leak}`);
+}
+
+const officeIn = await handlePortalRequest({
+  request: new Request(officePath, { headers: { "Cf-Access-Jwt-Assertion": loggedInToken } }),
+  env: {},
+  async next() {
+    return new Response(officeHtml, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
+  },
+}, deps);
+const officeInBody = await officeIn.text();
+assert(officeIn.status === 200, "valid JWT must render office resources");
+for (const needed of ["Office Resources", "00 Start Here", "Coming soon", "December 2026 report", "(209) 701-1137", "forms-library"]) {
+  assert(officeInBody.includes(needed), `signed-in office page missing ${needed}`);
+}
+for (const banned of ["HIPAA compliant", "HIPAA-compliant", "HIPAA certified", "HIPAA guaranteed", "don't have to worry", "(209) 423-6633", "(209) 232-1265"]) {
+  assert(!officeInBody.toLowerCase().includes(banned.toLowerCase()), `office page contains banned text ${banned}`);
+}
+const officeSource = readFileSync(new URL("../src/pages/portal/office-resources.astro", import.meta.url), "utf8");
+for (const banned of ["(209) 239-2990", "(209) 423-6633", "(209) 232-1265", "don't have to worry", "HIPAA compliant", "HIPAA-compliant"]) {
+  assert(!officeSource.toLowerCase().includes(banned.toLowerCase()), `office source contains banned text ${banned}`);
+}
+assert(officeIn.headers.get("x-robots-tag") === "noindex, nofollow", "office resources stays noindex");
+assert(officeInBody.includes('content="noindex, nofollow"'), "office resources meta robots is noindex");
 
 console.log("portal gate checks passed");
 console.log("logged out: 401, dashboard HTML not rendered");
