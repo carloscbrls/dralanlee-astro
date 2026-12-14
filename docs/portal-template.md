@@ -17,13 +17,7 @@ Do not commit patient data, media, or policy PDFs. Those files live in R2. Do no
 
 `wrangler.toml` declares `PORTAL_FILES` and `PORTAL_DB`. `npm run build` does not read that file. Functions check for the bindings and show a coming-soon state when they are absent.
 
-Before the first Pages deploy that applies `wrangler.toml`:
-
-1. Create the R2 bucket `dralanlee-portal-files`.
-2. Create the D1 database `dralanlee-portal`.
-3. Replace `database_id` in `wrangler.toml` with the id from `npx wrangler d1 info dralanlee-portal`.
-
-The placeholder id will fail that deploy if the database does not exist yet. Runtime code still starts without the bindings.
+`wrangler.toml` already points `PORTAL_DB` at the existing `dralanlee-portal` database and `PORTAL_FILES` at `dralanlee-portal-files`. If either resource is recreated, replace `database_id` from `npx wrangler d1 info dralanlee-portal` before the next Pages deploy. A placeholder UUID fails the function publish step.
 
 Set `PORTAL_ADMINS` in the Pages project (Production). Example: `office.manager@example.com,owner@example.com`. If it is empty, nobody can open the log.
 

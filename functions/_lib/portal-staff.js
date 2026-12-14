@@ -165,9 +165,15 @@ export async function handleSignoff(request, payload, env) {
       : json({ error: "not_configured" }, 503);
   }
   const createdAt = new Date().toISOString();
-  await env.PORTAL_DB.prepare(
-    "INSERT INTO signoffs (email, module_id, acknowledged, created_at) VALUES (?, ?, 1, ?)",
-  ).bind(email, moduleId, createdAt).run();
+  try {
+    await env.PORTAL_DB.prepare(
+      "INSERT INTO signoffs (email, module_id, acknowledged, created_at) VALUES (?, ?, 1, ?)",
+    ).bind(email, moduleId, createdAt).run();
+  } catch {
+    return wantsHtml(request)
+      ? htmlPage("Not available yet", "Sign-off is not available yet.", 503)
+      : json({ error: "not_configured" }, 503);
+  }
   if (wantsHtml(request)) return htmlPage("Sign-off recorded", `Sign-off recorded for ${email}.`);
   return json({ ok: true, email, module_id: moduleId, created_at: createdAt });
 }
@@ -205,9 +211,13 @@ export async function handleQuiz(request, payload, env) {
   if (graded.error) return json({ error: "invalid" }, 400);
   if (!hasDb(env)) return json({ error: "not_configured" }, 503);
   const createdAt = new Date().toISOString();
-  await env.PORTAL_DB.prepare(
-    "INSERT INTO quiz_results (email, module_id, lang, score, passed, created_at) VALUES (?, ?, ?, ?, ?, ?)",
-  ).bind(email, moduleId, lang, graded.score, graded.passed ? 1 : 0, createdAt).run();
+  try {
+    await env.PORTAL_DB.prepare(
+      "INSERT INTO quiz_results (email, module_id, lang, score, passed, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+    ).bind(email, moduleId, lang, graded.score, graded.passed ? 1 : 0, createdAt).run();
+  } catch {
+    return json({ error: "not_configured" }, 503);
+  }
   return json({
     ok: true,
     email,

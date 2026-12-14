@@ -416,6 +416,25 @@ export async function runStaffPortalChecks({ assert, sign, claims, deps, loggedI
   assert(noBox.status === 400, "sign-off without the checkbox is rejected");
   assert(db.signoffs.length === 1, "rejected sign-off is not stored");
 
+  const unmigrated = await apiRequest({
+    request: new Request("https://dralanlee.com/portal/api/signoff", {
+      method: "POST",
+      headers: { ...headers, "content-type": "application/json" },
+      body: JSON.stringify({ module_id: "hipaa-policies", acknowledged: true }),
+    }),
+    env: {
+      PORTAL_DB: {
+        prepare() {
+          return { bind() { return this; }, async run() { throw new Error("no such table: signoffs"); } };
+        },
+      },
+    },
+    data: deps,
+  });
+  const unmigratedBody = await unmigrated.text();
+  assert(unmigrated.status === 503, "a missing sign-off table is not a 500");
+  assert(!unmigratedBody.includes("no such table"), "database errors are not returned to the browser");
+
   const quizGet = await apiRequest({
     request: new Request("https://dralanlee.com/portal/api/quiz?module=security-training&lang=en", { headers }),
     env: { PORTAL_FILES: bucket },
