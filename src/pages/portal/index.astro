@@ -135,32 +135,32 @@ const forms = [
               <div class="activity-item highlight">
                 <div class="activity-dot green"></div>
                 <div class="activity-content">
-                  <div class="activity-title">Task Board Now Live from OpenDental</div>
-                  <div class="activity-desc">2,677 overdue recare + 2,484 pending treatment plans — real patient data, no more demo.</div>
+                  <div class="activity-title">Staff Files Now Live in the Portal</div>
+                  <div class="activity-desc">Office Resources now hosts the HIPAA program, the new patient forms guides, and monthly reports — all behind the staff login.</div>
                   <div class="activity-meta">Today · CC3PO Atlas</div>
                 </div>
               </div>
               <div class="activity-item highlight">
                 <div class="activity-dot green"></div>
                 <div class="activity-content">
-                  <div class="activity-title">All Dashboard Tabs Now Show Live Data</div>
-                  <div class="activity-desc">Morning Huddle, Lab Cases, Treatment Plans, Patient Lookup, Task Board — all pulling from OpenDental in real time.</div>
+                  <div class="activity-title">Patient Data Stays In-House</div>
+                  <div class="activity-desc">The portal no longer pulls patient data from a cloud system. Patient records stay on the practice's own system; the portal focuses on compliance, forms, and resources.</div>
                   <div class="activity-meta">Today · CC3PO Atlas</div>
                 </div>
               </div>
               <div class="activity-item">
                 <div class="activity-dot green"></div>
                 <div class="activity-content">
-                  <div class="activity-title">Website Analytics Embed Fixed</div>
-                  <div class="activity-desc">CSP updated — Plausible analytics dashboard now loads inside the portal.</div>
+                  <div class="activity-title">Website Analytics — Plausible</div>
+                  <div class="activity-desc">Privacy-first Plausible analytics runs on the website — no cookies, no personal data. Traffic figures are reported by CC3PO; see the Analytics tab.</div>
                   <div class="activity-meta">Today · CC3PO Atlas</div>
                 </div>
               </div>
               <div class="activity-item">
                 <div class="activity-dot green"></div>
                 <div class="activity-content">
-                  <div class="activity-title">Dashboard API Fixed — All Fetch Calls Working</div>
-                  <div class="activity-desc">Added portal.dralanlee.com to CSP connect-src. Dashboard now loads live patient data.</div>
+                  <div class="activity-title">Portal Files Moved to Private Portal Storage</div>
+                  <div class="activity-desc">Guides and reports are now served from the portal itself, behind the staff login — no Google Drive links needed.</div>
                   <div class="activity-meta">Today · CC3PO Atlas</div>
                 </div>
               </div>
@@ -251,14 +251,14 @@ const forms = [
                 <div class="reminder-dot warning"></div>
                 <div class="reminder-row-text">
                   <span class="reminder-row-title">SSL Certificate Renewal</span>
-                  <span class="reminder-row-date">Aug 13</span>
+                  <span class="reminder-row-date">Aug 13, 2027</span>
                 </div>
               </div>
               <div class="reminder-row">
                 <div class="reminder-dot info"></div>
                 <div class="reminder-row-text">
                   <span class="reminder-row-title">Next Full Compliance Audit</span>
-                  <span class="reminder-row-date">Jul 23</span>
+                  <span class="reminder-row-date">Jul 23, 2027</span>
                 </div>
               </div>
               <div class="reminder-row">
@@ -368,7 +368,7 @@ const forms = [
         </div>
         <div class="demo-banner live-banner">
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l2 2 4-4"></path></svg>
-          <span class="dashboard-source">Loading live data...</span>
+          <span class="dashboard-source">Sample data — the live feed is not connected</span>
         </div>
         <div class="schedule-legend">
           <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span> Hygiene</span>
@@ -415,32 +415,19 @@ const forms = [
 
     <hr class="section-divider" />
 
-    <!-- Patient Lookup (Live from OpenDental) -->
+    <!-- Patient Lookup -->
     <section class="section-pad" data-animate>
       <div class="container-narrow">
         <div class="panel-header">
           <div>
             <h2 class="section-heading">Patient Lookup</h2>
-            <p class="section-description">Search active patients · View balance, insurance, pending treatment</p>
-          </div>
-          <div class="panel-stats">
-            <div class="panel-stat">
-              <span class="panel-stat-num" id="patients-total-count">—</span>
-              <span class="panel-stat-label">Active Patients</span>
-            </div>
+            <p class="section-description">Patient records are kept on the practice's own in-house system.</p>
           </div>
         </div>
-        <div class="demo-banner live-banner">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l2 2 4-4"></path></svg>
-          <span class="dashboard-source">Loading patient data...</span>
+        <div class="demo-banner">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          <span>Patient Lookup is not connected in the portal right now. The practice keeps patient data on its own in-house system — please use that system to look up a patient. This section returns when the portal connects to it.</span>
         </div>
-        <div style="margin-bottom: 0.65rem;">
-          <input type="text" id="patient-search" placeholder="Search by name..." style="width: 100%; padding: 0.55rem 0.85rem; border: 2px solid var(--neutral-200); border-radius: 8px; font-size: 0.85rem; background: white; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--neutral-200)'" />
-        </div>
-        <div id="patients-list" style="display: flex; flex-direction: column; gap: 0.5rem;">
-          <div class="schedule-empty">Loading patients...</div>
-        </div>
-        <div id="patients-pagination" style="display: flex; justify-content: center; gap: 0.5rem; margin-top: 1rem;"></div>
       </div>
     </section>
 
@@ -550,7 +537,7 @@ const forms = [
         <p class="section-description">Crowns, bridges, dentures sent to the lab.</p>
         <div class="demo-banner live-banner">
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l2 2 4-4"></path></svg>
-          <span class="dashboard-source">Loading live data...</span>
+          <span class="dashboard-source">Sample data — the live feed is not connected</span>
         </div>
         <div class="lab-grid" id="live-lab-cases">
           {labCases.map(c => {
@@ -582,55 +569,12 @@ const forms = [
         <div class="panel-header">
           <div>
             <h2 class="section-heading">Task Board</h2>
-            <p class="section-description">Action items from OpenDental — recare overdue, pending treatment, completed today.</p>
-          </div>
-          <div class="panel-stats">
-            <div class="panel-stat">
-              <span class="panel-stat-num" id="task-todo-count">—</span>
-              <span class="panel-stat-label">To Do</span>
-            </div>
-            <div class="panel-stat">
-              <span class="panel-stat-num" id="task-progress-count">—</span>
-              <span class="panel-stat-label">In Progress</span>
-            </div>
-            <div class="panel-stat">
-              <span class="panel-stat-num" id="task-done-count">—</span>
-              <span class="panel-stat-label">Done Today</span>
-            </div>
+            <p class="section-description">The practice's task list, once it connects to the in-house system.</p>
           </div>
         </div>
-        <div class="demo-banner live-banner" id="task-banner">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l2 2 4-4"></path></svg>
-          <span class="dashboard-source">Loading live data...</span>
-        </div>
-        <div class="task-columns" id="live-task-board">
-          <div class="task-column">
-            <div class="task-col-header">
-              <h3>To Do</h3>
-              <span class="task-count" id="task-todo-badge">—</span>
-            </div>
-            <div class="task-list" id="task-todo-list">
-              <div class="schedule-empty">Loading...</div>
-            </div>
-          </div>
-          <div class="task-column">
-            <div class="task-col-header">
-              <h3>In Progress</h3>
-              <span class="task-count" id="task-progress-badge">—</span>
-            </div>
-            <div class="task-list" id="task-progress-list">
-              <div class="schedule-empty">Loading...</div>
-            </div>
-          </div>
-          <div class="task-column">
-            <div class="task-col-header">
-              <h3>Completed</h3>
-              <span class="task-count" id="task-done-badge">—</span>
-            </div>
-            <div class="task-list" id="task-done-list">
-              <div class="schedule-empty">Loading...</div>
-            </div>
-          </div>
+        <div class="demo-banner">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          <span>The Task Board is not connected yet. It used to pull from the practice's old cloud system; tasks and patient data now stay on the practice's own in-house system. Until the board connects to that system, please track tasks the way the office does today.</span>
         </div>
       </div>
     </section>
@@ -696,7 +640,7 @@ const forms = [
               <p>Full Notice of Privacy Practices</p>
             </div>
           </a>
-          <a href="/patient-privacy/" class="doc-card">
+          <a href="/accessibility/" class="doc-card">
             <div class="doc-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>
             </div>
@@ -755,29 +699,10 @@ const forms = [
       <div class="container-narrow">
         <h2 class="section-heading">Website Analytics</h2>
         <p class="section-description">See how patients find your practice online. No personal data tracked.</p>
-        <div class="analytics-stats-grid">
-          <div class="analytics-stat-card">
-            <div class="analytics-stat-icon">📊</div>
-            <div class="analytics-stat-value">—</div>
-            <div class="analytics-stat-label">Monthly Visitors</div>
-          </div>
-          <div class="analytics-stat-card">
-            <div class="analytics-stat-icon">🔍</div>
-            <div class="analytics-stat-value">—</div>
-            <div class="analytics-stat-label">Search Visits</div>
-          </div>
-          <div class="analytics-stat-card">
-            <div class="analytics-stat-icon">📱</div>
-            <div class="analytics-stat-value">—</div>
-            <div class="analytics-stat-label">Mobile %</div>
-          </div>
-          <div class="analytics-stat-card">
-            <div class="analytics-stat-icon">⏱️</div>
-            <div class="analytics-stat-value">—</div>
-            <div class="analytics-stat-label">Avg. Visit Duration</div>
-          </div>
+        <div class="demo-banner">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          <span>Website analytics is collected with Plausible — privacy-first, cookie-free, and no personal data is tracked. The live dashboard is not embedded in the portal. CC3PO includes your traffic figures in the monthly report and can walk you through them any time — call (209) 701-1137.</span>
         </div>
-        <p style="text-align: center; font-size: 0.78rem; color: var(--neutral-400); margin-top: 0.75rem;">Analytics dashboard coming soon — text Carlos for website traffic reports</p>
       </div>
     </section>
 
@@ -788,7 +713,7 @@ const forms = [
         <p class="section-description">Average rating: <strong>{reviewRating}/5</strong> across {reviews.totalReviews} reviews.</p>
         <div class="demo-banner">
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-          <span>Demo data — will pull live from Google & Yelp APIs soon</span>
+          <span>Sample data — the live Google &amp; Yelp review feed is not connected yet. Please reply to reviews on Google or Yelp directly.</span>
         </div>
         <div class="review-platforms">
           {reviews.platforms.map(p => (
@@ -1855,372 +1780,6 @@ const forms = [
 
     document.addEventListener('DOMContentLoaded', loadSubmissions);
 
-    // ===== LIVE DASHBOARD DATA =====
-    async function loadDashboard() {
-      try {
-        const res = await fetch('/portal/api/dashboard');
-        if (!res.ok) throw new Error('Dashboard API unavailable');
-        const data = await res.json();
-
-        // Update KPIs
-        const kpiPatients = document.querySelector('#kpi-patients');
-        const kpiNewPatients = document.querySelector('#kpi-new-patients');
-        const kpiOverdueLabs = document.querySelector('#kpi-overdue-labs');
-        const kpiInProgressLabs = document.querySelector('#kpi-in-progress-labs');
-        const kpiTreatmentPatients = document.querySelector('#kpi-treatment-patients');
-        const kpiTreatmentTotal = document.querySelector('#kpi-treatment-total');
-
-        if (kpiPatients) kpiPatients.textContent = data.kpis.patientsToday;
-        if (kpiNewPatients) kpiNewPatients.textContent = data.kpis.newPatients;
-        if (kpiOverdueLabs) kpiOverdueLabs.textContent = data.kpis.overdueLabCases;
-        if (kpiInProgressLabs) kpiInProgressLabs.textContent = data.kpis.inProgressLabCases;
-        if (kpiTreatmentPatients) kpiTreatmentPatients.textContent = data.kpis.pendingTreatmentPatients;
-        if (kpiTreatmentTotal) kpiTreatmentTotal.textContent = '$' + (data.kpis.pendingTreatmentTotal || 0).toLocaleString();
-
-        // Update Today's Schedule
-        const scheduleEl = document.querySelector('#live-schedule');
-        if (scheduleEl && data.appointments) {
-          let html = '';
-          data.appointments.forEach(a => {
-            const cardType = a.isHygiene ? 'card-hygiene' : a.isNew ? 'card-exam' : (a.procedure && (a.procedure.includes('Crown') || a.procedure.includes('Root') || a.procedure.includes('Ext'))) ? 'card-major' : 'card-restorative';
-            const duration = a.isHygiene || (a.procedure && (a.procedure.includes('Prophy') || a.procedure.includes('Hygiene'))) ? '30m' : (a.procedure && (a.procedure.includes('Crown') || a.procedure.includes('Root'))) ? '90m' : (a.procedure && a.procedure.includes('Ext')) ? '60m' : '45m';
-            const badge = a.isNew ? '<span class="schedule-ins-badge" style="background:#dcfce7;color:#166534">NEW</span>' : a.isHygiene ? '<span class="schedule-ins-badge" style="background:#dbeafe;color:#1e40af">HYG</span>' : '';
-            const statusClass = a.status === 3 ? 'cancelled' : '';
-            const balanceBadge = a.balance > 0 ? '<span class="schedule-balance-badge">$' + a.balance.toLocaleString() + '</span>' : (a.balance === 0 ? '<span class="schedule-paid-badge">Paid</span>' : '');
-            const alertBadge = a.medicalAlerts ? '<span class="schedule-alert">⚠️ ' + a.medicalAlerts + '</span>' : '';
-            html += '<div class="schedule-slot ' + statusClass + '">';
-            html += '  <div class="schedule-time-col">';
-            html += '    <span class="schedule-time">' + a.time + '</span>';
-            html += '    <span class="schedule-duration">' + duration + '</span>';
-            html += '  </div>';
-            html += '  <div class="schedule-card ' + cardType + '">';
-            html += '    <div class="schedule-card-top">';
-            html += '      <span class="schedule-patient">' + a.name + '</span>';
-            html += '      <div class="schedule-badges">' + badge + (a.insurance ? '<span class="schedule-ins-badge">' + a.insurance + '</span>' : '') + balanceBadge + '</div>';
-            html += '    </div>';
-            html += '    <div class="schedule-card-bottom">';
-            html += '      <span class="schedule-proc">' + (a.procedure || 'Checkup') + '</span>';
-            html += '      ' + alertBadge;
-            html += '    </div>';
-            html += '  </div>';
-            html += '</div>';
-          });
-          scheduleEl.innerHTML = html || '<div class="schedule-empty">No appointments today</div>';
-        }
-
-        // Update Lab Cases
-        try {
-          const labRes = await fetch('/portal/api/dashboard/lab-cases');
-          if (labRes.ok) {
-            const labData = await labRes.json();
-            const labEl = document.querySelector('#live-lab-cases');
-            if (labEl && labData.overdue) {
-              let html = '';
-              labData.overdue.slice(0, 10).forEach(c => {
-                const dueDate = new Date(c.dueDate).toLocaleDateString('en-US', { month: 'short', day: 'year', year: 'numeric' });
-                html += `<div class="lab-case-row overdue">
-                  <div class="lab-case-patient">${c.patient}</div>
-                  <div class="lab-case-desc">${c.instructions || c.lab}</div>
-                  <div class="lab-case-meta">
-                    <span class="lab-lab">${c.lab}</span>
-                    <span class="lab-due">${c.daysOverdue}d overdue</span>
-                  </div>
-                </div>`;
-              });
-              labEl.innerHTML = html || '<div class="lab-empty">No overdue lab cases</div>';
-            }
-          }
-        } catch(e) { console.log('Lab cases fetch error:', e); }
-
-        // Mark dashboard as live
-        document.querySelectorAll('.dashboard-source').forEach(el => {
-          el.textContent = 'Live from OpenDental';
-          el.classList.add('live');
-        });
-
-      } catch (err) {
-        console.log('Dashboard API not available:', err.message);
-        document.querySelectorAll('.dashboard-source').forEach(el => {
-          el.textContent = 'Sample data (API unavailable)';
-        });
-      }
-    }
-
-    loadDashboard();
-
-    // ===== LIVE TREATMENT PLANS =====
-    async function loadTreatmentPlans() {
-      try {
-        const res = await fetch('/portal/api/dashboard/treatment-plans');
-        if (!res.ok) throw new Error('Treatment plans API unavailable');
-        const data = await res.json();
-
-        // Update treatment plan section
-        const txplanList = document.querySelector('.txplan-list');
-        if (txplanList && data.patients) {
-          let html = '';
-          const showing = data.patients.slice(0, 15);
-          showing.forEach(p => {
-            const totalFee = p.totalFee.toLocaleString();
-            const procCount = p.procedures.length;
-            const topProcs = p.procedures.slice(0, 2).map(pr =>
-              `<span style="display:inline-block;background:#e0f2fe;color:#075985;padding:1px 6px;border-radius:3px;font-size:0.72rem;margin:1px;">${pr.code}</span>`
-            ).join('');
-            html += `<div class="txplan-card planned">
-              <div class="txplan-status">🟡</div>
-              <div class="txplan-info">
-                <div class="txplan-name">${p.name}</div>
-                <div class="txplan-treatment">${procCount} proc${procCount !== 1 ? 's' : ''} ${topProcs}</div>
-                <div class="txplan-meta">
-                  <span class="txplan-fee">$${totalFee}</span>
-                  <span class="txplan-date">Potential revenue</span>
-                </div>
-              </div>
-              <div class="txplan-actions">
-                <span class="txplan-badge planned">Pending</span>
-              </div>
-            </div>`;
-          });
-          if (data.patientCount > 8) {
-            html += `<button class="show-more-btn" onclick="this.parentElement.classList.toggle('collapsed'); this.textContent = this.parentElement.classList.contains('collapsed') ? 'Show all ' + ${data.patientCount} + ' patients' : 'Show less'; this.parentElement.classList.contains('collapsed') ? this.parentElement.classList.remove('collapsed') : null;">Show all ${data.patientCount} patients</button>`;
-          }
-          txplanList.innerHTML = html || '<div class="schedule-empty">No pending treatment plans</div>';
-          if (data.patientCount > 8) {
-            txplanList.classList.add('collapsed');
-          }
-
-          // Update stats
-          const pendingStat = document.querySelector('#kpi-treatment-patients');
-          if (pendingStat) pendingStat.textContent = data.patientCount;
-          const totalStat = document.querySelector('#kpi-treatment-total');
-          if (totalStat) totalStat.textContent = '$' + (data.totalPotential || 0).toLocaleString();
-          // Update stats in section header too
-          const pendingCountEl = document.querySelector('#txplan-pending-count');
-          if (pendingCountEl) pendingCountEl.textContent = data.patientCount;
-          const potentialTotalEl = document.querySelector('#txplan-potential-total');
-          if (potentialTotalEl) potentialTotalEl.textContent = '$' + (data.totalPotential || 0).toLocaleString();
-        }
-
-        // Mark treatment section as live
-        const txBanner = document.querySelector('.alt-bg .demo-banner');
-        if (txBanner) {
-          txBanner.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l2 2 4-4"></path></svg> <span class="dashboard-source live">Live from OpenDental · ${data.patientCount} patients with pending treatment</span>`;
-        }
-      } catch (err) {
-        console.log('Treatment plans API not available:', err.message);
-      }
-    }
-
-    loadTreatmentPlans();
-
-    // ===== LIVE PATIENTS LOOKUP =====
-    let patientsCurrentPage = 1;
-    async function loadPatients(page = 1, search = '') {
-      try {
-        const params = new URLSearchParams({ page: String(page) });
-        if (search) params.set('search', search);
-        const res = await fetch('/portal/api/dashboard/patients?' + params);
-        if (!res.ok) throw new Error('Patients API unavailable');
-        const data = await res.json();
-
-        // Update total count
-        const totalEl = document.querySelector('#patients-total-count');
-        if (totalEl) totalEl.textContent = data.total.toLocaleString();
-
-        // Render patient rows
-        const listEl = document.querySelector('#patients-list');
-        if (listEl && data.patients) {
-          let html = '';
-          data.patients.forEach(p => {
-            const balClass = p.balance > 0 ? 'color: #dc2626; font-weight: 600;' : 'color: var(--neutral-500);';
-            const insBadge = p.hasInsurance
-              ? '<span style="display:inline-block;background:#dcfce7;color:#166534;padding:1px 6px;border-radius:3px;font-size:0.65rem;font-weight:600;">Insured</span>'
-              : '<span style="display:inline-block;background:#fef2f2;color:#991b1b;padding:1px 6px;border-radius:3px;font-size:0.65rem;font-weight:600;">No Ins</span>';
-            const labBadge = p.overdueLabs > 0
-              ? ` <span style="display:inline-block;background:#fef2f2;color:#991b1b;padding:1px 6px;border-radius:3px;font-size:0.65rem;font-weight:600;">${p.overdueLabs} overdue lab${p.overdueLabs !== 1 ? 's' : ''}</span>`
-              : '';
-            const apptBadge = p.upcomingAppointments > 0
-              ? ` <span style="display:inline-block;background:#e0f2fe;color:#075985;padding:1px 6px;border-radius:3px;font-size:0.65rem;font-weight:600;">${p.upcomingAppointments} upcoming</span>`
-              : '';
-            const txBadge = p.pendingProcedures > 0
-              ? ` <span style="display:inline-block;background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:3px;font-size:0.65rem;font-weight:600;">${p.pendingProcedures} proc${p.pendingProcedures !== 1 ? 's' : ''} ($${p.pendingTotal.toLocaleString()})</span>`
-              : '';
-
-            html += `<div style="background: white; border: 1px solid var(--neutral-200); border-radius: 8px; padding: 0.55rem 0.75rem; display: flex; align-items: center; gap: 0.65rem; transition: box-shadow 0.2s;">
-              <div style="flex: 1; min-width: 0;">
-                <div style="display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;">
-                  <span style="font-weight: 600; font-size: 0.82rem; color: var(--neutral-900);">${p.name}</span>
-                  ${insBadge}
-                  ${labBadge}
-                  ${apptBadge}
-                  ${txBadge}
-                </div>
-                <div style="display: flex; gap: 0.75rem; margin-top: 0.15rem; font-size: 0.72rem; color: var(--neutral-500);">
-                  <span>DOB: ${p.birthdate || '—'}</span>
-                  <span style="${balClass}">Balance: $${p.balance.toLocaleString()}</span>
-                </div>
-              </div>
-            </div>`;
-          });
-          listEl.innerHTML = html || '<div class="schedule-empty">No patients found</div>';
-        }
-
-        // Pagination
-        const pagEl = document.querySelector('#patients-pagination');
-        if (pagEl && data.totalPages > 1) {
-          let pagHtml = '';
-          const maxVisible = 7;
-          let pages = [];
-          if (data.totalPages <= maxVisible) {
-            for (let i = 1; i <= data.totalPages; i++) pages.push(i);
-          } else {
-            pages.push(1);
-            let start = Math.max(2, page - 2);
-            let end = Math.min(data.totalPages - 1, page + 2);
-            if (start > 2) pages.push('...');
-            for (let i = start; i <= end; i++) pages.push(i);
-            if (end < data.totalPages - 1) pages.push('...');
-            pages.push(data.totalPages);
-          }
-          pages.forEach(p => {
-            if (p === '...') {
-              pagHtml += '<span style="padding: 0.4rem 0.5rem; color: var(--neutral-400); font-size: 0.85rem;">…</span>';
-            } else {
-              const active = p === page ? 'background: var(--primary); color: white; border-color: var(--primary);' : 'background: white; color: var(--neutral-700); border-color: var(--neutral-200);';
-              pagHtml += `<button onclick="loadPatients(${p}, document.querySelector('#patient-search').value)" style="${active} padding: 0.35rem 0.65rem; border-radius: 6px; font-size: 0.78rem; cursor: pointer; border: 1px solid; min-width: 2rem;">${p}</button>`;
-            }
-          });
-          pagEl.innerHTML = pagHtml;
-        } else if (pagEl) {
-          pagEl.innerHTML = '';
-        }
-
-        // Mark as live
-        const banner = document.querySelector('#patients-list').closest('.section-pad').querySelector('.dashboard-source');
-        if (banner) {
-          banner.textContent = `Live from OpenDental · ${data.total.toLocaleString()} active patients`;
-          banner.classList.add('live');
-        }
-      } catch (err) {
-        console.log('Patients API not available:', err.message);
-      }
-    }
-
-    // Load patients on page load
-    loadPatients(1);
-
-    // Patient search with debounce
-    let patientSearchTimeout;
-    document.querySelector('#patient-search')?.addEventListener('input', (e) => {
-      clearTimeout(patientSearchTimeout);
-      patientSearchTimeout = setTimeout(() => {
-        loadPatients(1, e.target.value);
-      }, 300);
-    });
-
-    // ===== LIVE TASK BOARD =====
-    async function loadTaskBoard() {
-      try {
-        const res = await fetch('/portal/api/dashboard/tasks');
-        if (!res.ok) throw new Error('Tasks API unavailable');
-        const data = await res.json();
-        const MAX_SHOW = 10;
-
-        // To Do — Overdue Recare
-        const todoEl = document.querySelector('#task-todo-list');
-        if (todoEl && data.todo) {
-          if (data.todo.length === 0) {
-            todoEl.innerHTML = '<div class="schedule-empty">No overdue recare ✅</div>';
-          } else {
-            const visible = data.todo.slice(0, MAX_SHOW);
-            todoEl.innerHTML = visible.map(t => `
-              <div class="task-card priority-high">
-                <div class="task-checkbox"></div>
-                <div class="task-body">
-                  <div class="task-title">${t.name}</div>
-                  <div class="task-meta">
-                    <span class="task-assignee">${t.type}</span>
-                    <span class="task-due">${t.daysOverdue}d overdue</span>
-                    <span class="task-priority high">high</span>
-                  </div>
-                </div>
-              </div>
-            `).join('') + (data.todo.length > MAX_SHOW ? `<div style="text-align:center;font-size:0.8rem;color:var(--neutral-400);padding:0.5rem;">+${data.stats.todoCount.toLocaleString() - MAX_SHOW} more</div>` : '');
-          }
-        }
-
-        // In Progress — Pending Treatment
-        const progressEl = document.querySelector('#task-progress-list');
-        if (progressEl && data.inProgress) {
-          if (data.inProgress.length === 0) {
-            progressEl.innerHTML = '<div class="schedule-empty">No pending treatment</div>';
-          } else {
-            const visible = data.inProgress.slice(0, MAX_SHOW);
-            progressEl.innerHTML = visible.map(p => `
-              <div class="task-card priority-medium in-progress">
-                <div class="task-checkbox active">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                </div>
-                <div class="task-body">
-                  <div class="task-title">${p.name}</div>
-                  <div class="task-meta">
-                    <span class="task-assignee">${p.procedureCount} proc${p.procedureCount !== 1 ? 's' : ''}</span>
-                    <span class="task-due">${p.daysWaiting}d waiting</span>
-                    <span class="task-priority medium">$${p.totalFee.toLocaleString()}</span>
-                  </div>
-                </div>
-              </div>
-            `).join('') + (data.inProgress.length > MAX_SHOW ? `<div style="text-align:center;font-size:0.8rem;color:var(--neutral-400);padding:0.5rem;">+${data.stats.inProgressCount.toLocaleString() - MAX_SHOW} more</div>` : '');
-          }
-        }
-
-        // Completed Today
-        const doneEl = document.querySelector('#task-done-list');
-        if (doneEl && data.completed) {
-          if (data.completed.length === 0) {
-            doneEl.innerHTML = '<div class="schedule-empty">No procedures completed yet today</div>';
-          } else {
-            doneEl.innerHTML = data.completed.map(c => `
-              <div class="task-card completed">
-                <div class="task-checkbox done">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                </div>
-                <div class="task-body">
-                  <div class="task-title strikethrough">${c.name} — ${c.code}</div>
-                  <div class="task-meta">
-                    <span class="task-assignee">${c.description}</span>
-                    <span class="task-done-date">$${c.fee.toLocaleString()}</span>
-                  </div>
-                </div>
-              </div>
-            `).join('');
-          }
-        }
-
-        // Update stats
-        const todoCount = document.querySelector('#task-todo-count');
-        if (todoCount) todoCount.textContent = data.stats.todoCount.toLocaleString();
-        const todoBadge = document.querySelector('#task-todo-badge');
-        if (todoBadge) todoBadge.textContent = data.todo.length;
-        const progressCount = document.querySelector('#task-progress-count');
-        if (progressCount) progressCount.textContent = data.stats.inProgressCount.toLocaleString();
-        const progressBadge = document.querySelector('#task-progress-badge');
-        if (progressBadge) progressBadge.textContent = data.inProgress.length;
-        const doneCount = document.querySelector('#task-done-count');
-        if (doneCount) doneCount.textContent = data.stats.completedCount;
-        const doneBadge = document.querySelector('#task-done-badge');
-        if (doneBadge) doneBadge.textContent = data.completed.length;
-
-        // Mark as live
-        const banner = document.querySelector('#task-banner');
-        if (banner) {
-          banner.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l2 2 4-4"></path></svg> <span class="dashboard-source live">Live from OpenDental · ${data.stats.todoCount.toLocaleString()} overdue recare · ${data.stats.inProgressCount.toLocaleString()} pending treatment</span>`;
-        }
-      } catch (err) {
-        console.log('Task Board API not available:', err.message);
-      }
-    }
-
-    loadTaskBoard();
   </script>
 </Layout>
+

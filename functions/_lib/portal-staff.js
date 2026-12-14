@@ -25,10 +25,16 @@ export function identityEmail(payload) {
 }
 
 export function adminEmails(env) {
-  return new Set(
+  const fromEnv = new Set(
     String(env?.PORTAL_ADMINS || "")
       .split(",")
       .map((part) => part.trim().toLowerCase())
+      .filter((part) => part.includes("@")),
+  );
+  if (fromEnv.size) return fromEnv;
+  return new Set(
+    (portalConfig.adminEmails || [])
+      .map((part) => String(part).trim().toLowerCase())
       .filter((part) => part.includes("@")),
   );
 }
@@ -300,3 +306,4 @@ export async function handleLocalApi(suffix, request, payload, env) {
   if (request.method !== "GET" && request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   return json({ error: "not_found" }, 404);
 }
+

@@ -12,6 +12,7 @@ export const portalConfig = {
   heroLabel: "Staff portal",
   heroSubtitle: "The HIPAA program, new patient forms, reports, and who to call — in one place.",
   supportName: "CC3PO",
+  adminEmails: ["carloscbrls@gmail.com", "legal@cc3po.com"],
   supportPhone: "(209) 701-1137",
   supportPhoneHref: "tel:+12097011137",
   passPercent: 75,
@@ -105,7 +106,7 @@ export const portalConfig = {
       fallbacks: [
         {
           title: "Open December 2026 report",
-          href: "https://drive.google.com/drive/folders/1UozopG1basYC5bfsnXEEf-TAyokXMpzp",
+          href: "https://docs.google.com/document/d/1X-tlDY6l3gtn02-ov83Cu5_xkOrjWyaMU4zCoJ_ABpc/view",
           lang: "both",
         },
       ],
@@ -127,3 +128,4 @@ export const portalConfig = {
     { id: "security-training", title: "Staff security training quiz" },
   ],
 };
+
